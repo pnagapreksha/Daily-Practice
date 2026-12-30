@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus Dashboard</title>
+<style>
+/* Design tokens */
+:root {
+  --primary-color: #2f55d4;
+  --on-primary: #ffffff;
+  --bg-color: #f3f5fb;
+  --card-bg: #ffffff;
+  --text-color: #1d2433;
+  --border-color: #d9deea;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --radius: 14px;
+  --shadow: 0 4px 12px rgba(20, 30, 70, 0.10);
+  --shadow-hover: 0 12px 26px rgba(20, 30, 70, 0.20);
+  --speed: 0.3s;
+  color-scheme: light;
+}
+/* Dark theme: only the tokens change */
+:root[data-theme="dark"] {
+  --primary-color: #8ea6ff;
+  --on-primary: #10162b;
+  --bg-color: #0f1320;
+  --card-bg: #1a2033;
+  --text-color: #e8ebf5;
+  --border-color: #323a55;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 12px 26px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+body, header, .card, nav a, button {
+  transition: background-color var(--speed), color var(--speed),
+              border-color var(--speed), box-shadow var(--speed), transform var(--speed);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+.logo { font-size: 1.25rem; font-weight: bold; color: var(--primary-color); }
+nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 8px;
+}
+nav a:hover { background: var(--primary-color); color: var(--on-primary); }
+button {
+  background: var(--primary-color);
+  color: var(--on-primary);
+  border: none;
+  border-radius: 8px;
+  padding: var(--space-sm) var(--space-md);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+main { max-width: 1100px; margin: 0 auto; padding: var(--space-lg) var(--space-md); }
+h1 { margin-bottom: var(--space-md); }
+.dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--
+space-md); }
+/* Container queries */
+.slot { container-type: inline-size; scroll-margin-top: var(--space-md); }
+.card {
+height: 100%;
+display: grid;
+gap: var(--space-md);
+align-content: start;
+padding: var(--space-md);
+background: var(--card-bg);
+border: 1px solid var(--border-color);
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+animation: enter 0.6s ease backwards;
+}
+.slot:nth-child(2) .card { animation-delay: 0.1s; }
+.slot:nth-child(3) .card { animation-delay: 0.2s; }
+.slot:nth-child(4) .card { animation-delay: 0.3s; }
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.icon { font-size: 2.5rem; }
+.card ul { padding-left: 1.2rem; margin: var(--space-sm) 0; }
+@container (min-width: 420px) {
+.card { grid-template-columns: auto 1fr; padding: var(--space-lg); }
+.icon { font-size: 3.5rem; }
+}
+/* :has() selector */
+.card:has(.badge) { border: 2px solid var(--primary-color); }
+.card:has(input:checked) { background: color-mix(in srgb, var(--primary-color) 18%, var(--card-bg)); }
+.badge {
+display: inline-block;
+background: var(--primary-color);
+color: var(--on-primary);
+font-size: 0.75rem;
+padding: 0 var(--space-sm);
+border-radius: 20px;
+}
+label { display: block; margin-top: var(--space-sm); cursor: pointer; }
+footer { text-align: center; padding: var(--space-md); border-top: 1px solid var(--border-color); }
+/* Entrance animation: transform and opacity only */
+@keyframes enter {
+from { opacity: 0; transform: translateY(24px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .card:hover, button:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
+html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+<header id="home">
+  <div class="logo">
+🎓
+ KL University</div>
+  <nav aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#clubs">Clubs</a>
+    <a href="#services">Services</a>
+  </nav>
+  <button id="themeToggle" type="button" aria-pressed="false">
+🌙
+ Dark Mode</button>
+</header>
+<main>
+  <h1>Smart Campus Dashboard</h1>
+  <section class="dashboard">
+    <div class="slot" id="events"><article class="card">
+      <div class="icon" aria-hidden="true">
+📅
+</div>
+      <div>
+        <h2>Campus Events</h2>
+        <ul><li>Tech Fest - 12 December</li><li>Cultural Night - 18 December</li></ul>
+        <button type="button" data-msg="Upcoming: Tech Fest and Cultural Night">View 
+Events</button>
+        <p aria-live="polite"></p>
+      </div>
+    </article></div>
+    <div class="slot" id="clubs"><article class="card">
+      <div class="icon" aria-hidden="true">
+🤝
+</div>
+      <div>
+        <h2>Student Clubs</h2>
+        <ul><li>Coding Club</li><li>Photography Club</li><li>Music Club</li></ul>
+        <label><input type="checkbox"> I am interested in joining</label>
+      </div>
+    </article></div>
+    <div class="slot" id="announcements"><article class="card">
+      <div class="icon" aria-hidden="true">
+📢
+</div>
+      <div>
+        <h2>Announcements <span class="badge">New</span></h2>
+        <ul><li>Exam timetable released</li><li>Library open till 9 PM</li></ul>
+        <button type="button" data-msg="Please check the LMS for full details">Read More</button>
+        <p aria-live="polite"></p>
+      </div>
+    </article></div>
+    <div class="slot" id="services"><article class="card">
+      <div class="icon" aria-hidden="true">
+🏫
+</div>
+      <div>
+        <h2>Campus Services</h2>
+        <ul><li>Library</li><li>Transport</li><li>Health Centre</li></ul>
+        <button type="button" data-msg="Visit the help desk to request a service">Request 
+Service</button>
+        <p aria-live="polite"></p>
+      </div>
+    </article></div>
+  </section>
+</main>
+<footer>Smart Campus Dashboard | M. Jayasree (2600030303)</footer>
+<script>
+const root = document.documentElement;
+const toggle = document.getElementById("themeToggle");
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  const dark = theme === "dark";
+  toggle.textContent = dark ? "
+☀
+ Light Mode" : "
+🌙
+ Dark Mode";
+  toggle.setAttribute("aria-pressed", dark);
+}
+let saved = null;
+try { saved = localStorage.getItem("theme"); } catch (e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+toggle.addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+document.querySelectorAll("[data-msg]").forEach(btn => {
+btn.addEventListener("click", () => {
+btn.nextElementSibling.textContent = btn.dataset.msg;
+});
+});
+</script>
+</body>
+</html

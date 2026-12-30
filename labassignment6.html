@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Food Delivery System</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #fff7f2; color: #222; text-align: center; }
+header { background: #e8590c; color: white; padding: 16px; }
+button { margin: 20px; padding: 10px 20px; font-size: 1rem; background: #e8590c; color: white; 
+border: none; border-radius: 6px; cursor: pointer; }
+#restaurants { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; 
+max-width: 900px; margin: auto; padding: 16px; }
+.card { background: white; border: 1px solid #f0d5c4; border-radius: 10px; padding: 16px; }
+#message { color: #b00020; }
+</style>
+</head>
+<body>
+<header>
+<h1>Online Food Delivery System</h1>
+<p>M. Jayasree | 2600030303</p>
+</header>
+<button id="loadBtn" type="button">Load Restaurants</button>
+<p id="message" aria-live="polite"></p>
+<section id="restaurants"></section>
+<script>
+const container = document.getElementById("restaurants");
+const message = document.getElementById("message");
+// Retrieve restaurant details using Fetch API and async/await
+async function loadRestaurants() {
+message.textContent = "";
+container.innerHTML = "";
+try {
+const response = await fetch("restaurants.json");
+if (!response.ok) {
+      throw new Error("HTTP error " + response.status);
+    }
+    const restaurants = await response.json();
+    displayRestaurants(restaurants);
+  } catch (error) {
+    message.textContent = "Unable to load restaurants: " + error.message;
+  }
+}
+// Display details using DOM manipulation
+function displayRestaurants(restaurants) {
+  restaurants.forEach(r => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const name = document.createElement("h2");
+    name.textContent = r.name;
+    const category = document.createElement("p");
+    category.textContent = "Category: " + r.category;
+    const place = document.createElement("p");
+    place.textContent = "Location: " + r.location;
+    card.append(name, category, place);
+    container.appendChild(card);
+  });
+}
+document.getElementById("loadBtn").addEventListener("click", loadRestaurants);
+</script>
+</body>
+</html>
